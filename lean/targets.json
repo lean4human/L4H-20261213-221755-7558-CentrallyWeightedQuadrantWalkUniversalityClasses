@@ -9,5 +9,36 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-221755-7558-CentrallyWeightedQuadrantWalkUniversalityClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "86f80ffdbb9e2642bcaaa3f279f106504f627bd50136d610b9582b51a737254a",
+      "source": {
+        "revision": "5b06e2b6060e3f0d911cc011fbca7be2d1e35707",
+        "path": "README.md",
+        "sha256": "e336f969bb7de11f82fb6ba6c0606dac9afb683d7be96d62956691b14ff2d20b",
+        "authors": [
+          "Julien Courtiel",
+          "Stephen Melczer",
+          "Marni Mishna",
+          "Kilian Raschel"
+        ],
+        "locator": "Printed page 35, Section 6.3, Conjecture 29. The classification is given in Section 6.2, Conjecture 27 and Table 3, on pages 33–35.",
+        "prior_credit": "Courtiel, Melczer, Mishna, and Raschel pose Conjecture 29 and prove the centrally weighted Gouyou-Beauchamps case in Theorem 1. The paper attributes the general critical-exponent conjecture to R. Garbit, S. Mustapha, and K. Raschel, the exponential growth result to Garbit and Raschel, and the interior-minimum asymptotic estimates to J. Duraj."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every one of the 19 small-step quadrant models with a finite kernel group and a nonzero orbit sum, and for every positive central weighting, prove that the total weight $q_n$ of length-$n$ walks from the origin to any point of the quadrant has the exponential growth and critical exponent given by Conjecture 27 and Table 3.\n\nLet $P=(x^*,y^*)$ be the minimum point of the weighted inventory $I$ on $[1,\\infty)^2$, and put $\\rho=I(P)$. Write $(g_x,g_y)=\\nabla I(P)$. The six cases specify the exponent $\\alpha$ in $q_n\\asymp \\rho^n n^{-\\alpha}$, where $\\asymp$ means two-sided bounds by positive constant multiples for all sufficiently large $n$.\n\n- Balanced. At $P=(1,1)$ with $g_x=g_y=0$, the exponent is $p_1/2$.\n- Axial. At $P=(1,1)$ with one gradient coordinate zero and the other positive, the exponent is $1/2$.\n- Free. At $P=(1,1)$ with both gradient coordinates positive, the exponent is $0$.\n- Transitional. When exactly one coordinate of $P$ equals $1$ and $g_x=g_y=0$, the exponent is $p_1/2+1$.\n- Directed. When exactly one coordinate of $P$ equals $1$ and one gradient coordinate is zero while the other is positive, the exponent is $3/2$.\n- Reluctant. When both coordinates of $P$ exceed $1$ and $g_x=g_y=0$, the exponent is $p_1+1$.\n\nHere $p_1=\\pi/\\arccos(-c)$, where $c=I_{xy}(x_s,y_s)/\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}$ at the unique positive critical point $(x_s,y_s)$ of $I$.\n\nAt the corner the growth rate is $I(1,1)$. For the transitional and reluctant cases it is $I(x_s,y_s)$. In the directed case it equals the smaller of the minima of $I$ on the two boundary rays of $[1,\\infty)^2$.",
+          "title": "Universality classes of centrally weighted small-step quadrant walks",
+          "value": "This conjecture specifies which critical power governs the total weight of a quadrant walk throughout the central-weight parameter space, including the transitions along its boundaries."
+        },
+        "zh": {
+          "statement": "对核群有限且轨道和非零的 19 种小步第一象限模型中的每一种，以及任一正的中心加权，证明从原点出发、终点任意的长度为 $n$ 的第一象限格路的总权重 $q_n$，其指数增长率和临界指数由猜想 27 与表 3 给出。\n\n令 $P=(x^*,y^*)$ 为加权步清单函数 $I$ 在 $[1,\\infty)^2$ 上的最小点，置 $\\rho=I(P)$，记 $(g_x,g_y)=\\nabla I(P)$。下列六类给出 $q_n\\asymp \\rho^n n^{-\\alpha}$ 中的临界指数 $\\alpha$。这里 $\\asymp$ 表示对于充分大的 $n$，两边之比有正的常数上下界。\n\n- 平衡型。当 $P=(1,1)$ 且 $g_x=g_y=0$ 时，指数为 $p_1/2$。\n- 轴向型。当 $P=(1,1)$ 且梯度恰有一个坐标为零、另一个为正时，指数为 $1/2$。\n- 自由型。当 $P=(1,1)$ 且梯度的两个坐标都为正时，指数为 $0$。\n- 过渡型。当 $P$ 恰有一个坐标等于 $1$ 且 $g_x=g_y=0$ 时，指数为 $p_1/2+1$。\n- 定向型。当 $P$ 恰有一个坐标等于 $1$ 且梯度恰有一个坐标为零、另一个为正时，指数为 $3/2$。\n- 迟滞型。当 $P$ 的两个坐标都大于 $1$ 且 $g_x=g_y=0$ 时，指数为 $p_1+1$。\n\n这里 $p_1=\\pi/\\arccos(-c)$，其中 $c=I_{xy}(x_s,y_s)/\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}$，而 $(x_s,y_s)$ 是 $I$ 唯一的正临界点。\n\n角点处的增长率为 $I(1,1)$。过渡型与迟滞型的增长率为 $I(x_s,y_s)$。定向型的增长率为 $I$ 在 $[1,\\infty)^2$ 的两条边界射线上各自最小值中的较小值。",
+          "title": "中心加权小步第一象限格路的普适类",
+          "value": "此猜想确定中心权重参数空间各处的象限格路总权重由哪个临界幂次支配，并刻画参数落在分类边界时的转变。"
+        }
+      }
+    }
+  }
 }
