@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "86f80ffdbb9e2642bcaaa3f279f106504f627bd50136d610b9582b51a737254a",
-      "source": {
-        "revision": "5b06e2b6060e3f0d911cc011fbca7be2d1e35707",
-        "path": "README.md",
-        "sha256": "e336f969bb7de11f82fb6ba6c0606dac9afb683d7be96d62956691b14ff2d20b",
-        "authors": [
-          "Julien Courtiel",
-          "Stephen Melczer",
-          "Marni Mishna",
-          "Kilian Raschel"
-        ],
-        "locator": "Printed page 35, Section 6.3, Conjecture 29. The classification is given in Section 6.2, Conjecture 27 and Table 3, on pages 33–35.",
-        "prior_credit": "Courtiel, Melczer, Mishna, and Raschel pose Conjecture 29 and prove the centrally weighted Gouyou-Beauchamps case in Theorem 1. The paper attributes the general critical-exponent conjecture to R. Garbit, S. Mustapha, and K. Raschel, the exponential growth result to Garbit and Raschel, and the interior-minimum asymptotic estimates to J. Duraj."
-      },
       "reading": {
         "en": {
           "statement": "For every one of the 19 small-step quadrant models with a finite kernel group and a nonzero orbit sum, and for every positive central weighting, prove that the total weight $q_n$ of length-$n$ walks from the origin to any point of the quadrant has the exponential growth and critical exponent given by Conjecture 27 and Table 3.\n\nLet $P=(x^*,y^*)$ be the minimum point of the weighted inventory $I$ on $[1,\\infty)^2$, and put $\\rho=I(P)$. Write $(g_x,g_y)=\\nabla I(P)$. The six cases specify the exponent $\\alpha$ in $q_n\\asymp \\rho^n n^{-\\alpha}$, where $\\asymp$ means two-sided bounds by positive constant multiples for all sufficiently large $n$.\n\n- Balanced. At $P=(1,1)$ with $g_x=g_y=0$, the exponent is $p_1/2$.\n- Axial. At $P=(1,1)$ with one gradient coordinate zero and the other positive, the exponent is $1/2$.\n- Free. At $P=(1,1)$ with both gradient coordinates positive, the exponent is $0$.\n- Transitional. When exactly one coordinate of $P$ equals $1$ and $g_x=g_y=0$, the exponent is $p_1/2+1$.\n- Directed. When exactly one coordinate of $P$ equals $1$ and one gradient coordinate is zero while the other is positive, the exponent is $3/2$.\n- Reluctant. When both coordinates of $P$ exceed $1$ and $g_x=g_y=0$, the exponent is $p_1+1$.\n\nHere $p_1=\\pi/\\arccos(-c)$, where $c=I_{xy}(x_s,y_s)/\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}$ at the unique positive critical point $(x_s,y_s)$ of $I$.\n\nAt the corner the growth rate is $I(1,1)$. For the transitional and reluctant cases it is $I(x_s,y_s)$. In the directed case it equals the smaller of the minima of $I$ on the two boundary rays of $[1,\\infty)^2$.",
@@ -38,7 +23,46 @@
           "title": "中心加权小步第一象限格路的普适类",
           "value": "此猜想确定中心权重参数空间各处的象限格路总权重由哪个临界幂次支配，并刻画参数落在分类边界时的转变。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The constrained minimum is at the corner, on either open edge, or in the interior. The first-order signs split these into six disjoint cases. The directed rate is the smaller of the constrained ray minima. Eventual positive two-sided bounds accommodate bounded positive periodic factors.",
+        "correspondence": {
+          "conclusion": "The actual total weight has the growth order specified by its unique Table 3 case. The coefficient, growth base, critical power and sign boundaries are fixed by the target.",
+          "correspondence": "The logarithmic gradient preserves the ordinary gradient signs at positive points. The normalized Hessian at the critical point yields Equation (39). The common inventory value at the constrained minimum supplies each row's growth base.",
+          "definitions": "The same finite small-step kernel models, positive central weighting, free-endpoint quadrant count, weighted inventory, constrained minimizer, covariance and six critical powers appear in the frozen target.",
+          "hypotheses": "Every eligible nonsingular small-step model with finite kernel group and nonzero orbit sum, and every positive central weighting. Scaling the weights by a common positive factor rescales the growth base.",
+          "reviewer": "site-review-w064gPe0JugAsNKpQhemKEJN3SI4ff9DHd4bkEPDxMs",
+          "scope": "Conjecture 29 is the four authors' restriction of the broader critical-exponent prediction attributed to Garbit, Mustapha and Raschel. Conjectures 21 and 22 concern separate questions about centrality and path counts.",
+          "source_statement": "Printed page 35, Section 6.3, Conjecture 29 refers to Conjecture 27 at printed page 34 and Table 3 at printed page 35. Its weighted count is the coefficient defined by Equation (3) at printed page 2."
+        },
+        "dependencies": "Equation (3), Section 3.2 and reference [10], Definition 12, Theorem 13, Proposition 18, Equation (39), Conjecture 27, Remark 28 and Table 3. No solution dependency is asserted for the full conjecture.",
+        "domains": "Integer nonzero small steps, positive real central weights, walks in the closed integer quadrant from the origin and the closed real minimization cone with each coordinate at least one.",
+        "evidence": {
+          "audit_sha256": "aef3fe65f6cda448908d5d8259b3d7aae93b5099c059e5d00d17aa0837f1cd0e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f452ab374c9bfe714f4d3752f86b7abc5e5713e518e10a284d593e4b09beccfe"
+        },
+        "nonvacuity": "Gouyou–Beauchamps has a finite group of order eight and a nonzero signed orbit sum. Its positive central parameters can realize all six cases. The nonsingularity condition ensures an admissible nonnegative step, hence walks at every length.",
+        "preparer": "site-publication-5b06e2b6060e3f0d911cc011fbca7be2d1e35707",
+        "reviewer": "site-review-w064gPe0JugAsNKpQhemKEJN3SI4ff9DHd4bkEPDxMs",
+        "source_sha256": "e336f969bb7de11f82fb6ba6c0606dac9afb683d7be96d62956691b14ff2d20b",
+        "target_digest": "86f80ffdbb9e2642bcaaa3f279f106504f627bd50136d610b9582b51a737254a"
+      },
+      "source": {
+        "authors": [
+          "Julien Courtiel",
+          "Stephen Melczer",
+          "Marni Mishna",
+          "Kilian Raschel"
+        ],
+        "locator": "Printed page 35, Section 6.3, Conjecture 29. The classification is given in Section 6.2, Conjecture 27 and Table 3, on pages 33–35.",
+        "path": "README.md",
+        "prior_credit": "Courtiel, Melczer, Mishna, and Raschel pose Conjecture 29 and prove the centrally weighted Gouyou-Beauchamps case in Theorem 1. The paper attributes the general critical-exponent conjecture to R. Garbit, S. Mustapha, and K. Raschel, the exponential growth result to Garbit and Raschel, and the interior-minimum asymptotic estimates to J. Duraj.",
+        "revision": "5b06e2b6060e3f0d911cc011fbca7be2d1e35707",
+        "sha256": "e336f969bb7de11f82fb6ba6c0606dac9afb683d7be96d62956691b14ff2d20b"
+      },
+      "state": "ready",
+      "target_digest": "86f80ffdbb9e2642bcaaa3f279f106504f627bd50136d610b9582b51a737254a"
     }
   }
 }
