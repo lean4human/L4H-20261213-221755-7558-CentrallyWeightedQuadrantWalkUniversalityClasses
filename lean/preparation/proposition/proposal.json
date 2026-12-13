@@ -1,0 +1,168 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every one of the 19 small-step quadrant models with a finite kernel group and a nonzero orbit sum, and for every positive central weighting, prove that the total weight $q_n$ of length-$n$ walks from the origin to any point of the quadrant has the exponential growth and critical exponent given by Conjecture 27 and Table 3.",
+      "id": "model-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ S : Finset Step, smallSteps S → nonsingular S → finiteNonzeroOrbit S →\n    ∀ a b β : ℝ, 0 < a → 0 < b → 0 < β →\n      let w := centralWeight a b β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The step set $S$ consists of nonzero integer vectors in $\\{-1,0,1\\}^2$. It is nonsingular, so it is contained in no closed half-plane through the origin. The count of 19 identifies step sets up to interchanging the two coordinates.",
+      "id": "small-steps-and-nonsingularity",
+      "lean_fragment": "private def smallSteps (S : Finset Step) : Prop :=\n  ∀ s ∈ S, s ≠ (0, 0) ∧ -1 ≤ s.1 ∧ s.1 ≤ 1 ∧ -1 ≤ s.2 ∧ s.2 ≤ 1\n\nprivate def nonsingular (S : Finset Step) : Prop :=\n  ∀ u v : ℝ, u ≠ 0 ∨ v ≠ 0 →\n    ∃ s ∈ S, u * (s.1 : ℝ) + v * (s.2 : ℝ) < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $i,j\\in\\{-1,1\\}$ let $A_i(y)=\\sum_{(i,v)\\in S}y^v$ and $B_j(x)=\\sum_{(u,j)\\in S}x^u$. The kernel involutions of the unweighted model are $\\phi(x,y)=(A_{-1}(y)/(xA_1(y)),y)$ and $\\psi(x,y)=(x,B_{-1}(x)/(yB_1(x)))$. Put $\\tau=\\psi\\circ\\phi$. The kernel group is finite when some positive power $\\tau^m$ is the identity. For such an $m$, the nonzero orbit sum condition means that $\\sum_{k=0}^{m-1}[(xy)\\circ\\tau^k-(xy)\\circ\\phi\\circ\\tau^k]$ is nonzero as a rational function, where $xy$ denotes the function $(x,y)\\mapsto xy$. Any multiple of the least period scales this sum by a positive integer.",
+      "id": "finite-nonzero-orbit",
+      "lean_fragment": "private noncomputable def xSlice (S : Finset Step) (i : ℤ) (y : ℝ) : ℝ :=\n  ∑ s ∈ S.filter (fun s => s.1 = i), y ^ s.2\n\nprivate noncomputable def ySlice (S : Finset Step) (j : ℤ) (x : ℝ) : ℝ :=\n  ∑ s ∈ S.filter (fun s => s.2 = j), x ^ s.1\n\nprivate noncomputable def reflectX (S : Finset Step) (p : Point) : Point :=\n  (xSlice S (-1) p.2 / (p.1 * xSlice S 1 p.2), p.2)\n\nprivate noncomputable def reflectY (S : Finset Step) (p : Point) : Point :=\n  (p.1, ySlice S (-1) p.1 / (p.2 * ySlice S 1 p.1))\n\nprivate noncomputable def kernelRotation (S : Finset Step) : Point → Point :=\n  reflectY S ∘ reflectX S\n\nprivate noncomputable def signedOrbitSum (S : Finset Step) (m : ℕ) (p : Point) : ℝ :=\n  ∑ k ∈ Finset.range m,\n    let q := ((kernelRotation S)^[k]) p\n    let r := reflectX S q\n    q.1 * q.2 - r.1 * r.2\n\n/-- Agreement on the positive quadrant tests identities of the kernel's rational maps. -/\nprivate def finiteNonzeroOrbit (S : Finset Step) : Prop :=\n  ∃ m : ℕ, 0 < m ∧\n    (∀ p : Point, positivePoint p → ((kernelRotation S)^[m]) p = p) ∧\n    (∃ p : Point, positivePoint p ∧ signedOrbitSum S m p ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A central weighting gives equal products to walks with the same length, starting point, and endpoint. For a nonsingular step set, Theorem 13 parametrizes the positive central weightings by $w_{u,v}=\\beta a^u b^v$ with $a,b,\\beta>0$. The weighted inventory is $I(x,y)=\\sum_{(u,v)\\in S}w_{u,v}x^u y^v$. Every vertex of a walk counted in $q_n$ belongs to $\\mathbb{Z}_{\\ge 0}^2$, and its weight is the product of its step weights.",
+      "id": "central-weighting",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ S : Finset Step, smallSteps S → nonsingular S → finiteNonzeroOrbit S →\n    ∀ a b β : ℝ, 0 < a → 0 < b → 0 < β →\n      let w := centralWeight a b β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A central weighting gives equal products to walks with the same length, starting point, and endpoint. For a nonsingular step set, Theorem 13 parametrizes the positive central weightings by $w_{u,v}=\\beta a^u b^v$ with $a,b,\\beta>0$. The weighted inventory is $I(x,y)=\\sum_{(u,v)\\in S}w_{u,v}x^u y^v$. Every vertex of a walk counted in $q_n$ belongs to $\\mathbb{Z}_{\\ge 0}^2$, and its weight is the product of its step weights.",
+      "id": "inventory",
+      "lean_fragment": "private noncomputable def moment (S : Finset Step) (w factor : Step → ℝ) (p : Point) : ℝ :=\n  ∑ s ∈ S, w s * p.1 ^ s.1 * p.2 ^ s.2 * factor s\n\nprivate noncomputable def inventory (S : Finset Step) (w : Step → ℝ) (p : Point) : ℝ :=\n  moment S w (fun _ => 1) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A central weighting gives equal products to walks with the same length, starting point, and endpoint. For a nonsingular step set, Theorem 13 parametrizes the positive central weightings by $w_{u,v}=\\beta a^u b^v$ with $a,b,\\beta>0$. The weighted inventory is $I(x,y)=\\sum_{(u,v)\\in S}w_{u,v}x^u y^v$. Every vertex of a walk counted in $q_n$ belongs to $\\mathbb{Z}_{\\ge 0}^2$, and its weight is the product of its step weights.",
+      "id": "quadrant-walk-total",
+      "lean_fragment": "private noncomputable def walkTotal (S : Finset Step) (w : Step → ℝ) (n : ℕ) : ℝ := by\n  classical\n  exact ∑ f : Fin n → {s : Step // s ∈ S},\n    let vertices := (List.ofFn f).scanl\n      (fun (p : Step) s => (p.1 + s.val.1, p.2 + s.val.2)) (0, 0)\n    if ∀ p ∈ vertices, 0 ≤ p.1 ∧ 0 ≤ p.2 then\n      ∏ k : Fin n, w (f k).val\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P=(x^*,y^*)$ be the minimum point of the weighted inventory $I$ on $[1,\\infty)^2$, and put $\\rho=I(P)$. Write $(g_x,g_y)=\\nabla I(P)$. The six cases specify the exponent $\\alpha$ in $q_n\\asymp \\rho^n n^{-\\alpha}$, where $\\asymp$ means two-sided bounds by positive constant multiples for all sufficiently large $n$.",
+      "id": "minimum-and-gradient",
+      "lean_fragment": "      ∃ critical minimum : Point,\n        positivePoint critical ∧ logGradient S w critical = (0, 0) ∧\n        inMinimizationCone minimum ∧\n        (∀ p : Point, inMinimizationCone p → inventory S w minimum ≤ inventory S w p) ∧\n        tableThree S w critical minimum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $p_1=\\pi/\\arccos(-c)$, where $c=I_{xy}(x_s,y_s)/\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}$ at the unique positive critical point $(x_s,y_s)$ of $I$.",
+      "id": "covariance-and-cone-exponent",
+      "lean_fragment": "/-- At the positive critical point, the normalized logarithmic Hessian gives (39). -/\nprivate noncomputable def coneExponent (S : Finset Step) (w : Step → ℝ) (p : Point) : ℝ :=\n  let xx := moment S w (fun s => (s.1 : ℝ) ^ (2 : ℕ)) p\n  let yy := moment S w (fun s => (s.2 : ℝ) ^ (2 : ℕ)) p\n  let xy := moment S w (fun s => (s.1 : ℝ) * (s.2 : ℝ)) p\n  Real.pi / Real.arccos (-(xy / Real.sqrt (xx * yy)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P=(x^*,y^*)$ be the minimum point of the weighted inventory $I$ on $[1,\\infty)^2$, and put $\\rho=I(P)$. Write $(g_x,g_y)=\\nabla I(P)$. The six cases specify the exponent $\\alpha$ in $q_n\\asymp \\rho^n n^{-\\alpha}$, where $\\asymp$ means two-sided bounds by positive constant multiples for all sufficiently large $n$.",
+      "id": "critical-power-order",
+      "lean_fragment": "/-- The exponential growth and critical power allow bounded positive periodic factors. -/\nprivate def hasGrowth (q : ℕ → ℝ) (ρ α : ℝ) : Prop :=\n  0 < ρ ∧ ∃ lower upper : ℝ, 0 < lower ∧ 0 < upper ∧\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 0 < n →\n      lower * (ρ ^ n * Real.rpow (n : ℝ) (-α)) ≤ q n ∧\n      q n ≤ upper * (ρ ^ n * Real.rpow (n : ℝ) (-α))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Balanced. At $P=(1,1)$ with $g_x=g_y=0$, the exponent is $p_1/2$.",
+      "id": "balanced",
+      "lean_fragment": "  (corner ∧ zero ∧ growth (p₁ / 2)) ∨             -- balanced",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Axial. At $P=(1,1)$ with one gradient coordinate zero and the other positive, the exponent is $1/2$.",
+      "id": "axial",
+      "lean_fragment": "  (corner ∧ onePositive ∧ growth (1 / 2)) ∨        -- axial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Free. At $P=(1,1)$ with both gradient coordinates positive, the exponent is $0$.",
+      "id": "free",
+      "lean_fragment": "  (corner ∧ twoPositive ∧ growth 0) ∨             -- free",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Transitional. When exactly one coordinate of $P$ equals $1$ and $g_x=g_y=0$, the exponent is $p_1/2+1$.",
+      "id": "transitional",
+      "lean_fragment": "  (edge ∧ zero ∧ growth (p₁ / 2 + 1)) ∨           -- transitional",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Directed. When exactly one coordinate of $P$ equals $1$ and one gradient coordinate is zero while the other is positive, the exponent is $3/2$.",
+      "id": "directed",
+      "lean_fragment": "  (edge ∧ onePositive ∧ growth (3 / 2)) ∨         -- directed",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Reluctant. When both coordinates of $P$ exceed $1$ and $g_x=g_y=0$, the exponent is $p_1+1$.",
+      "id": "reluctant",
+      "lean_fragment": "  (interior ∧ zero ∧ growth (p₁ + 1))             -- reluctant",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At the corner the growth rate is $I(1,1)$. For the transitional and reluctant cases it is $I(x_s,y_s)$. In the directed case it equals the smaller of the minima of $I$ on the two boundary rays of $[1,\\infty)^2$.",
+      "id": "six-case-growth-base",
+      "lean_fragment": "private def tableThree (S : Finset Step) (w : Step → ℝ) (critical minimum : Point) : Prop :=\n  let gradient := logGradient S w minimum\n  let corner := minimum = (1, 1)\n  let edge := (minimum.1 = 1 ∧ 1 < minimum.2) ∨ (1 < minimum.1 ∧ minimum.2 = 1)\n  let interior := 1 < minimum.1 ∧ 1 < minimum.2\n  let zero := gradient = (0, 0)\n  let onePositive := (gradient.1 = 0 ∧ 0 < gradient.2) ∨\n    (0 < gradient.1 ∧ gradient.2 = 0)\n  let twoPositive := 0 < gradient.1 ∧ 0 < gradient.2\n  let p₁ := coneExponent S w critical\n  let growth := hasGrowth (walkTotal S w) (inventory S w minimum)\n  (corner ∧ zero ∧ growth (p₁ / 2)) ∨             -- balanced\n  (corner ∧ onePositive ∧ growth (1 / 2)) ∨        -- axial\n  (corner ∧ twoPositive ∧ growth 0) ∨             -- free\n  (edge ∧ zero ∧ growth (p₁ / 2 + 1)) ∨           -- transitional\n  (edge ∧ onePositive ∧ growth (3 / 2)) ∨         -- directed\n  (interior ∧ zero ∧ growth (p₁ + 1))             -- reluctant",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b06e2b6060e3f0d911cc011fbca7be2d1e35707",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses all six cases for the nineteen models with a finite kernel group and a nonzero orbit sum. It gives the exponential rate and critical power for the total weight of walks from the origin with unrestricted endpoints in the quadrant.",
+      "credit": "Julien Courtiel, Stephen Melczer, Marni Mishna, and Kilian Raschel posed this conjecture and proved the centrally weighted Gouyou–Beauchamps case. The paper attributes the general critical-exponent prediction to Garbit, Mustapha, and Raschel, the exponential growth result to Garbit and Raschel, and the interior-minimum asymptotics to Duraj.",
+      "motivation": "Changing the step weights can change the critical power of the total weight of quadrant walks. The conjecture identifies the parameter regions where each power occurs, including the transitions along their boundaries.",
+      "statement": "For every one of the 19 small-step quadrant models with a finite kernel group and a nonzero orbit sum, and for every positive central weighting, prove that the total weight $q_n$ of length-$n$ walks from the origin to any point of the quadrant has the exponential growth and critical exponent given by Conjecture 27 and Table 3.\n\nLet $P=(x^*,y^*)$ be the minimum point of the weighted inventory $I$ on $[1,\\infty)^2$, and put $\\rho=I(P)$. Write $(g_x,g_y)=\\nabla I(P)$. The six cases specify the exponent $\\alpha$ in $q_n\\asymp \\rho^n n^{-\\alpha}$, where $\\asymp$ means two-sided bounds by positive constant multiples for all sufficiently large $n$.\n\n- Balanced. At $P=(1,1)$ with $g_x=g_y=0$, the exponent is $p_1/2$.\n- Axial. At $P=(1,1)$ with one gradient coordinate zero and the other positive, the exponent is $1/2$.\n- Free. At $P=(1,1)$ with both gradient coordinates positive, the exponent is $0$.\n- Transitional. When exactly one coordinate of $P$ equals $1$ and $g_x=g_y=0$, the exponent is $p_1/2+1$.\n- Directed. When exactly one coordinate of $P$ equals $1$ and one gradient coordinate is zero while the other is positive, the exponent is $3/2$.\n- Reluctant. When both coordinates of $P$ exceed $1$ and $g_x=g_y=0$, the exponent is $p_1+1$.\n\nHere $p_1=\\pi/\\arccos(-c)$, where $c=I_{xy}(x_s,y_s)/\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}$ at the unique positive critical point $(x_s,y_s)$ of $I$.\n\nAt the corner the growth rate is $I(1,1)$. For the transitional and reluctant cases it is $I(x_s,y_s)$. In the directed case it equals the smaller of the minima of $I$ on the two boundary rays of $[1,\\infty)^2$.",
+      "title": "Universality classes of centrally weighted small-step quadrant walks"
+    },
+    "zh": {
+      "contribution": "形式命题覆盖核群有限且轨道和非零的十九种模型及其全部六类，给出从原点出发、终点可为象限内任一点的格路总权重的指数增长率与临界幂次。",
+      "credit": "Julien Courtiel、Stephen Melczer、Marni Mishna 和 Kilian Raschel 提出了这项猜想，并证明了中心加权的 Gouyou–Beauchamps 情形。论文将一般临界指数猜想归于 Garbit、Mustapha 和 Raschel，将指数增长结果归于 Garbit 和 Raschel，将内点极小值情形的渐近估计归于 Duraj。",
+      "motivation": "改变步权会改变象限格路总权重的临界幂次。猜想给出各幂次对应的参数区域，并刻画区域边界上的转变。",
+      "statement": "对核群有限且轨道和非零的 19 种小步第一象限模型中的每一种，以及任一正的中心加权，证明从原点出发、终点任意的长度为 $n$ 的第一象限格路的总权重 $q_n$，其指数增长率和临界指数由猜想 27 与表 3 给出。\n\n令 $P=(x^*,y^*)$ 为加权步清单函数 $I$ 在 $[1,\\infty)^2$ 上的最小点，置 $\\rho=I(P)$，记 $(g_x,g_y)=\\nabla I(P)$。下列六类给出 $q_n\\asymp \\rho^n n^{-\\alpha}$ 中的临界指数 $\\alpha$。这里 $\\asymp$ 表示对于充分大的 $n$，两边之比有正的常数上下界。\n\n- 平衡型。当 $P=(1,1)$ 且 $g_x=g_y=0$ 时，指数为 $p_1/2$。\n- 轴向型。当 $P=(1,1)$ 且梯度恰有一个坐标为零、另一个为正时，指数为 $1/2$。\n- 自由型。当 $P=(1,1)$ 且梯度的两个坐标都为正时，指数为 $0$。\n- 过渡型。当 $P$ 恰有一个坐标等于 $1$ 且 $g_x=g_y=0$ 时，指数为 $p_1/2+1$。\n- 定向型。当 $P$ 恰有一个坐标等于 $1$ 且梯度恰有一个坐标为零、另一个为正时，指数为 $3/2$。\n- 迟滞型。当 $P$ 的两个坐标都大于 $1$ 且 $g_x=g_y=0$ 时，指数为 $p_1+1$。\n\n这里 $p_1=\\pi/\\arccos(-c)$，其中 $c=I_{xy}(x_s,y_s)/\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}$，而 $(x_s,y_s)$ 是 $I$ 唯一的正临界点。\n\n角点处的增长率为 $I(1,1)$。过渡型与迟滞型的增长率为 $I(x_s,y_s)$。定向型的增长率为 $I$ 在 $[1,\\infty)^2$ 的两条边界射线上各自最小值中的较小值。",
+      "title": "中心加权小步第一象限格路的普适类"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-221755-7558-CentrallyWeightedQuadrantWalkUniversalityClasses",
+  "review_scope": {
+    "boundary_cases": "The constrained minimum is at the corner, on either open edge, or in the interior. The first-order signs split these into six disjoint cases. The directed rate is the smaller of the constrained ray minima. Eventual positive two-sided bounds accommodate bounded positive periodic factors.",
+    "correspondence": {
+      "conclusion": "The actual total weight has the growth order specified by its unique Table 3 case. The coefficient, growth base, critical power and sign boundaries are fixed by the target.",
+      "correspondence": "The logarithmic gradient preserves the ordinary gradient signs at positive points. The normalized Hessian at the critical point yields Equation (39). The common inventory value at the constrained minimum supplies each row's growth base.",
+      "definitions": "The same finite small-step kernel models, positive central weighting, free-endpoint quadrant count, weighted inventory, constrained minimizer, covariance and six critical powers appear in the frozen target.",
+      "hypotheses": "Every eligible nonsingular small-step model with finite kernel group and nonzero orbit sum, and every positive central weighting. Scaling the weights by a common positive factor rescales the growth base.",
+      "reviewer": "site-review-w064gPe0JugAsNKpQhemKEJN3SI4ff9DHd4bkEPDxMs",
+      "scope": "Conjecture 29 is the four authors' restriction of the broader critical-exponent prediction attributed to Garbit, Mustapha and Raschel. Conjectures 21 and 22 concern separate questions about centrality and path counts.",
+      "source_statement": "Printed page 35, Section 6.3, Conjecture 29 refers to Conjecture 27 at printed page 34 and Table 3 at printed page 35. Its weighted count is the coefficient defined by Equation (3) at printed page 2."
+    },
+    "dependencies": "Equation (3), Section 3.2 and reference [10], Definition 12, Theorem 13, Proposition 18, Equation (39), Conjecture 27, Remark 28 and Table 3. No solution dependency is asserted for the full conjecture.",
+    "domains": "Integer nonzero small steps, positive real central weights, walks in the closed integer quadrant from the origin and the closed real minimization cone with each coordinate at least one.",
+    "nonvacuity": "Gouyou–Beauchamps has a finite group of order eight and a nonzero signed orbit sum. Its positive central parameters can realize all six cases. The nonsingularity condition ensures an admissible nonnegative step, hence walks at every length.",
+    "preparer": "site-publication-5b06e2b6060e3f0d911cc011fbca7be2d1e35707",
+    "reviewer": "site-review-w064gPe0JugAsNKpQhemKEJN3SI4ff9DHd4bkEPDxMs",
+    "source_sha256": "e336f969bb7de11f82fb6ba6c0606dac9afb683d7be96d62956691b14ff2d20b",
+    "target_digest": "86f80ffdbb9e2642bcaaa3f279f106504f627bd50136d610b9582b51a737254a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julien Courtiel",
+      "Stephen Melczer",
+      "Marni Mishna",
+      "Kilian Raschel"
+    ],
+    "locator": "Printed page 35, Section 6.3, Conjecture 29. The classification is given in Section 6.2, Conjecture 27 and Table 3, on pages 33–35.",
+    "path": "README.md",
+    "prior_credit": "Courtiel, Melczer, Mishna, and Raschel pose Conjecture 29 and prove the centrally weighted Gouyou-Beauchamps case in Theorem 1. The paper attributes the general critical-exponent conjecture to R. Garbit, S. Mustapha, and K. Raschel, the exponential growth result to Garbit and Raschel, and the interior-minimum asymptotic estimates to J. Duraj.",
+    "revision": "5b06e2b6060e3f0d911cc011fbca7be2d1e35707",
+    "sha256": "e336f969bb7de11f82fb6ba6c0606dac9afb683d7be96d62956691b14ff2d20b"
+  },
+  "source_digest": "e336f969bb7de11f82fb6ba6c0606dac9afb683d7be96d62956691b14ff2d20b",
+  "sources": {
+    "README.md": {
+      "sha256": "e336f969bb7de11f82fb6ba6c0606dac9afb683d7be96d62956691b14ff2d20b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate abbrev Step := ℤ × ℤ\nprivate abbrev Point := ℝ × ℝ\n\nprivate def smallSteps (S : Finset Step) : Prop :=\n  ∀ s ∈ S, s ≠ (0, 0) ∧ -1 ≤ s.1 ∧ s.1 ≤ 1 ∧ -1 ≤ s.2 ∧ s.2 ≤ 1\n\nprivate def nonsingular (S : Finset Step) : Prop :=\n  ∀ u v : ℝ, u ≠ 0 ∨ v ≠ 0 →\n    ∃ s ∈ S, u * (s.1 : ℝ) + v * (s.2 : ℝ) < 0\n\nprivate def positivePoint (p : Point) : Prop :=\n  0 < p.1 ∧ 0 < p.2\n\nprivate noncomputable def xSlice (S : Finset Step) (i : ℤ) (y : ℝ) : ℝ :=\n  ∑ s ∈ S.filter (fun s => s.1 = i), y ^ s.2\n\nprivate noncomputable def ySlice (S : Finset Step) (j : ℤ) (x : ℝ) : ℝ :=\n  ∑ s ∈ S.filter (fun s => s.2 = j), x ^ s.1\n\nprivate noncomputable def reflectX (S : Finset Step) (p : Point) : Point :=\n  (xSlice S (-1) p.2 / (p.1 * xSlice S 1 p.2), p.2)\n\nprivate noncomputable def reflectY (S : Finset Step) (p : Point) : Point :=\n  (p.1, ySlice S (-1) p.1 / (p.2 * ySlice S 1 p.1))\n\nprivate noncomputable def kernelRotation (S : Finset Step) : Point → Point :=\n  reflectY S ∘ reflectX S\n\nprivate noncomputable def signedOrbitSum (S : Finset Step) (m : ℕ) (p : Point) : ℝ :=\n  ∑ k ∈ Finset.range m,\n    let q := ((kernelRotation S)^[k]) p\n    let r := reflectX S q\n    q.1 * q.2 - r.1 * r.2\n\n/-- Agreement on the positive quadrant tests identities of the kernel's rational maps. -/\nprivate def finiteNonzeroOrbit (S : Finset Step) : Prop :=\n  ∃ m : ℕ, 0 < m ∧\n    (∀ p : Point, positivePoint p → ((kernelRotation S)^[m]) p = p) ∧\n    (∃ p : Point, positivePoint p ∧ signedOrbitSum S m p ≠ 0)\n\nprivate noncomputable def centralWeight (a b β : ℝ) (s : Step) : ℝ :=\n  β * a ^ s.1 * b ^ s.2\n\nprivate noncomputable def moment (S : Finset Step) (w factor : Step → ℝ) (p : Point) : ℝ :=\n  ∑ s ∈ S, w s * p.1 ^ s.1 * p.2 ^ s.2 * factor s\n\nprivate noncomputable def inventory (S : Finset Step) (w : Step → ℝ) (p : Point) : ℝ :=\n  moment S w (fun _ => 1) p\n\n/-- The logarithmic gradient has the same coordinate signs as the ordinary gradient. -/\nprivate noncomputable def logGradient (S : Finset Step) (w : Step → ℝ) (p : Point) : Point :=\n  (moment S w (fun s => (s.1 : ℝ)) p, moment S w (fun s => (s.2 : ℝ)) p)\n\n/-- At the positive critical point, the normalized logarithmic Hessian gives (39). -/\nprivate noncomputable def coneExponent (S : Finset Step) (w : Step → ℝ) (p : Point) : ℝ :=\n  let xx := moment S w (fun s => (s.1 : ℝ) ^ (2 : ℕ)) p\n  let yy := moment S w (fun s => (s.2 : ℝ) ^ (2 : ℕ)) p\n  let xy := moment S w (fun s => (s.1 : ℝ) * (s.2 : ℝ)) p\n  Real.pi / Real.arccos (-(xy / Real.sqrt (xx * yy)))\n\nprivate def inMinimizationCone (p : Point) : Prop :=\n  1 ≤ p.1 ∧ 1 ≤ p.2\n\nprivate noncomputable def walkTotal (S : Finset Step) (w : Step → ℝ) (n : ℕ) : ℝ := by\n  classical\n  exact ∑ f : Fin n → {s : Step // s ∈ S},\n    let vertices := (List.ofFn f).scanl\n      (fun (p : Step) s => (p.1 + s.val.1, p.2 + s.val.2)) (0, 0)\n    if ∀ p ∈ vertices, 0 ≤ p.1 ∧ 0 ≤ p.2 then\n      ∏ k : Fin n, w (f k).val\n    else 0\n\n/-- The exponential growth and critical power allow bounded positive periodic factors. -/\nprivate def hasGrowth (q : ℕ → ℝ) (ρ α : ℝ) : Prop :=\n  0 < ρ ∧ ∃ lower upper : ℝ, 0 < lower ∧ 0 < upper ∧\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 0 < n →\n      lower * (ρ ^ n * Real.rpow (n : ℝ) (-α)) ≤ q n ∧\n      q n ≤ upper * (ρ ^ n * Real.rpow (n : ℝ) (-α))\n\nprivate def tableThree (S : Finset Step) (w : Step → ℝ) (critical minimum : Point) : Prop :=\n  let gradient := logGradient S w minimum\n  let corner := minimum = (1, 1)\n  let edge := (minimum.1 = 1 ∧ 1 < minimum.2) ∨ (1 < minimum.1 ∧ minimum.2 = 1)\n  let interior := 1 < minimum.1 ∧ 1 < minimum.2\n  let zero := gradient = (0, 0)\n  let onePositive := (gradient.1 = 0 ∧ 0 < gradient.2) ∨\n    (0 < gradient.1 ∧ gradient.2 = 0)\n  let twoPositive := 0 < gradient.1 ∧ 0 < gradient.2\n  let p₁ := coneExponent S w critical\n  let growth := hasGrowth (walkTotal S w) (inventory S w minimum)\n  (corner ∧ zero ∧ growth (p₁ / 2)) ∨             -- balanced\n  (corner ∧ onePositive ∧ growth (1 / 2)) ∨        -- axial\n  (corner ∧ twoPositive ∧ growth 0) ∨             -- free\n  (edge ∧ zero ∧ growth (p₁ / 2 + 1)) ∨           -- transitional\n  (edge ∧ onePositive ∧ growth (3 / 2)) ∨         -- directed\n  (interior ∧ zero ∧ growth (p₁ + 1))             -- reluctant\n\ndef wishpool_target_prop : Prop :=\n  ∀ S : Finset Step, smallSteps S → nonsingular S → finiteNonzeroOrbit S →\n    ∀ a b β : ℝ, 0 < a → 0 < b → 0 < β →\n      let w := centralWeight a b β\n      ∃ critical minimum : Point,\n        positivePoint critical ∧ logGradient S w critical = (0, 0) ∧\n        inMinimizationCone minimum ∧\n        (∀ p : Point, inMinimizationCone p → inventory S w minimum ≤ inventory S w p) ∧\n        tableThree S w critical minimum\n",
+    "state": "preparing",
+    "target_digest": "86f80ffdbb9e2642bcaaa3f279f106504f627bd50136d610b9582b51a737254a"
+  },
+  "target_id": "proposition"
+}
